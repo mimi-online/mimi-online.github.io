@@ -26,3 +26,10 @@ class Booking(models.Model):
 
     def __str__(self):
         return f"{self.customer.username} - {self.service.name} on {self.date} at {self.time}"
+
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    phone = models.CharField(max_length=15, blank=True)
+
+    def __str__(self):
+        return f"{self.user.username}'s profile"
